@@ -15,6 +15,7 @@ const google = require("googleapis").google;
 const nodemailer = require("nodemailer");
 const log = require('./logger/log.js');
 const path = require("path");
+const { applyRuntimeConfigToEnv } = require("./func/runtimeConfig");
 
 process.env.BLUEBIRD_W_FORGOTTEN_RETURN = 0; 
 
@@ -45,6 +46,7 @@ for (const pathDir of [dirConfig, dirConfigCommands]) {
 }
 
 const config = require(dirConfig);
+applyRuntimeConfigToEnv(config);
 if (config.whiteListMode?.whiteListIds && Array.isArray(config.whiteListMode.whiteListIds))
 	config.whiteListMode.whiteListIds = config.whiteListMode.whiteListIds.map(id => id.toString());
 const configCommands = require(dirConfigCommands);

@@ -292,7 +292,6 @@ Commands can also export `onReply`, `onChat`, `onReaction` and `onEvent` handler
 # Publish fca-nx@8.0.0 from the separate FCA package first, then:
 npm install
 cp config.example.json config.json
-cp .env.example .env
 ```
 
 The bot archive is intentionally separate from FCA and depends on the published `fca-nx@8.0.0` npm package. If it has not yet been published, `npm install` will not be able to resolve the dependency.
@@ -301,7 +300,7 @@ The bot archive is intentionally separate from FCA and depends on the published 
 
 **2. Edit `config.json`.** Set your own `adminBot`, `prefix`, timezone and database settings. To enable automatic incoming message/group mark-read, set `optionsFca.autoMarkRead` to `true`.
 
-**3. Configure optional environment variables** in `.env` or on the host: `DASHBOARD_PANEL_PASSWORD` (8+ characters to unlock dashboard editing), `FACEBOOK_GRAPH_ACCESS_TOKEN` for commands that use Graph API, and `OPENWEATHER_API_KEY` for the weather command. Fill in only the values you use; no credential values are provided in the archive.
+**3. Set only the optional values you use in `config.json`:** `dashBoard.adminKey` (at least 8 characters to unlock dashboard editing), `dashBoard.sessionSecret`, `runtime.facebookGraphAccessToken` for Graph API commands, `runtime.openWeatherApiKey` for weather, `runtime.kidnapProtectedUserIds` as an array of IDs, and `cmdStoreUploadKey` for command uploads. MongoDB uses `database.uriMongodb`. The example contains no real credentials, and `config.json` is ignored by Git; do not commit or share it. No `.env` file is required.
 
 **4. Start the bot.**
 
@@ -318,7 +317,9 @@ npm start
 
 ```bash
 docker build -t goat-bot-updated .
-docker run -d --name goat-bot --env-file .env goat-bot-updated
+docker run -d --name goat-bot -p 3000:3000 \
+  -v "$PWD/config.json:/app/config.json" \
+  goat-bot-updated
 ```
 
 </details>

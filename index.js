@@ -2,7 +2,7 @@
  * Created by xalman
  *repository: https://github.com/maybe-nx/GOAT-BOT-UPDATED
  * NX GOAT-BOT-UPDATED - Web Control Panel
- * Set DASHBOARD_PANEL_PASSWORD in the runtime environment to unlock editing.
+ * Configure dashboard access in local config.json; no .env file is required.
  */
 
 const { spawn } = require("child_process");
@@ -13,11 +13,14 @@ const vm = require("vm");
 const crypto = require("crypto");
 const express = require("express");
 const log = require("./logger/log.js");
+const { loadRuntimeConfig, applyRuntimeConfigToEnv } = require("./func/runtimeConfig");
 
+const runtimeConfig = loadRuntimeConfig();
+applyRuntimeConfigToEnv(runtimeConfig);
 const ROOT = __dirname;
-const PORT = process.env.PORT || 3000;
-// Dashboard editing stays read-only until a strong runtime password is set.
-const PANEL_PASSWORD = process.env.DASHBOARD_PANEL_PASSWORD || "";
+const PORT = Number(process.env.PORT || runtimeConfig.dashBoard?.port || 3000);
+// Dashboard editing stays read-only until a strong password is set in config.json.
+const PANEL_PASSWORD = process.env.DASHBOARD_PANEL_PASSWORD || runtimeConfig.dashBoard?.adminKey || "";
 const HOT_FILE = ".dashboard-hot.js";
 const LOG_LIMIT = 1500;
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
@@ -1348,7 +1351,7 @@ textarea.code:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(43,139,2
       </header>
 
       <div id="roBanner" class="banner hidden">
-        &#128274; Read-only mode. DASHBOARD_PANEL_PASSWORD must be at least 8 characters to unlock the editor and restart button.
+        &#128274; Read-only mode. Set config.json → dashBoard.adminKey to at least 8 characters to unlock editing and restart.
       </div>
 
       <section class="stats" aria-label="System statistics">
@@ -1758,7 +1761,7 @@ textarea.code:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(43,139,2
       ab.onclick = function () { $("#scrollBtn").click(); ab.textContent = autoScroll ? "On" : "Off"; };
       as.appendChild(ab); kv.appendChild(as);
       box.appendChild(kv);
-      if (!editorOn) box.appendChild(el("p", "note", "Set DASHBOARD_PANEL_PASSWORD to 8+ characters to unlock the file editor and restart button."));
+      if (!editorOn) box.appendChild(el("p", "note", "Set config.json → dashBoard.adminKey to 8+ characters to unlock the file editor and restart button."));
     } else {
       var logo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       logo.setAttribute("viewBox", "0 0 120 120"); logo.setAttribute("class", "about-logo");

@@ -9,7 +9,6 @@ config.json
 config*.json.bak
 .env
 .env.*
-!.env.example
 .dashboard-hot.js
 .DS_Store
 *.sqlite

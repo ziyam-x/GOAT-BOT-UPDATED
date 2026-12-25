@@ -73,6 +73,12 @@
   },
   "timeZone": "Asia/Dhaka",
   "githubToken": "",
+  "cmdStoreUploadKey": "",
+  "runtime": {
+    "facebookGraphAccessToken": "",
+    "openWeatherApiKey": "",
+    "kidnapProtectedUserIds": []
+  },
   "credentials": {
     "gmailAccount": {
       "email": "",
@@ -90,7 +96,8 @@
     "enable": false,
     "expireVerifyCode": 300000,
     "port": 3000,
-    "adminKey": ""
+    "adminKey": "",
+    "sessionSecret": ""
   },
   "serverUptime": {
     "enable": false,

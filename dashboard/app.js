@@ -233,7 +233,7 @@ module.exports = async (api) => {
 
                 const dbType = (() => {
                         try {
-                                const uri = process.env.MONGODB_URI || process.env.MONGO_URL || cfg.database?.mongodb?.uri || "";
+                                const uri = process.env.MONGODB_URI || process.env.MONGO_URL || process.env.MONGO_URI || cfg.database?.uriMongodb || cfg.database?.mongodb?.uri || "";
                                 return uri ? "MongoDB" : "SQLite";
                         } catch { return "SQLite"; }
                 })();

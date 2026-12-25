@@ -18,7 +18,7 @@ module.exports = {
     if (!city) return api.sendMessage("Please enter a city name.\nExample: .weather Dhaka", event.threadID);
 
     const apiKey = process.env.OPENWEATHER_API_KEY || "";
-    if (!apiKey) return api.sendMessage("Weather is disabled. Set OPENWEATHER_API_KEY in the runtime environment.", event.threadID);
+    if (!apiKey) return api.sendMessage("Weather is disabled. Set runtime.openWeatherApiKey in your local config.json.", event.threadID);
     const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`;
 
     try {
