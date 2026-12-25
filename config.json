@@ -23,9 +23,15 @@
   "reactionMirror": {
     "enable": false
   },
-  "adminBot": [],
-  "devUsers": [],
-  "premiumUsers": [],
+  "adminBot": [
+    "61596376100114"
+  ],
+  "devUsers": [
+    "61596376100114"
+  ],
+  "premiumUsers": [
+    "61596376100114"
+  ],
   "reactBy": {
     "delete": [
       "🗑️",
@@ -65,47 +71,41 @@
     }
   },
   "database": {
-    "type": "sqlite",
-    "uriMongodb": "",
+    "type": "mongodb",
+    "uriMongodb": "mongodb+srv://xalmanxnxx_db_user:JK1qkvzlUmSOkrnl@nx.efw3nqq.mongodb.net/?retryWrites=true&w=majority&appName=nx",
     "autoSyncWhenStart": false,
     "autoRefreshThreadInfoFirstTime": true,
     "notes": "(1) type selects 'json' or 'sqlite' or 'mongodb'. If you choose mongodb, enter uri connect mongodb in the uriMongodb section, instructions to get uri connect mongodb at: https://youtu.be/z1f9urHW5xY. I recommend using 'mongodb' or 'sqlite', json is not recommended because it is not stable. (2) when you set autoSyncWhenStart to true, the bot will automatically synchronize the data in the database when starting the bot, this will make the bot start slower. (3) when you set autoRefreshThreadInfoFirstTime to true, the bot will automatically refresh the thread information when get first message from the thread since starting the bot"
   },
   "timeZone": "Asia/Dhaka",
   "githubToken": "",
-  "cmdStoreUploadKey": "",
-  "runtime": {
-    "facebookGraphAccessToken": "",
-    "openWeatherApiKey": "",
-    "kidnapProtectedUserIds": []
-  },
   "credentials": {
     "gmailAccount": {
-      "email": "",
-      "clientId": "",
-      "clientSecret": "",
-      "refreshToken": "",
+      "email": "maybesaim12@gmail.com",
+      "clientId": "100897454411-5r8hk9opvdijmogm98ksttg4asvfs3u6.apps.googleusercontent.com",
+      "clientSecret": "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",
+      "refreshToken": "1//04CwY3A993tGWCgYIARAAGAQSNwF-L9IrEMdVj25IWIOrpT0HX7Lo4YXx6ce0JP-C3GjKoyWSFb_-f_N3oHRL15ZwrsQ8TpBsjmI",
       "apiKey": ""
     },
     "gRecaptcha": {
-      "siteKey": "",
-      "secretKey": ""
+      "siteKey": "6LdZTuIrAAAAAEJ9LXfW4a0V97vUPe31lp95DKvA",
+      "secretKey": "6LdZTuIrAAAAAEEK-qSFLsTkK_RJQnL4yTIhcJcL"
     }
   },
   "dashBoard": {
-    "enable": false,
+    "enable": true,
     "expireVerifyCode": 300000,
     "port": 3000,
-    "adminKey": "",
+    "adminKey": "xalmanx210",
     "sessionSecret": ""
   },
   "serverUptime": {
     "enable": false,
     "port": 3001,
     "socket": {
-      "enable": false,
+      "enable": true,
       "channelName": "uptime",
-      "verifyToken": ""
+      "verifyToken": "u1940319-ea7f101121162c69af48f6ce"
     }
   },
   "autoRestart": {
@@ -124,7 +124,7 @@
     "ignoreEvents": "",
     "notes": "this feature will automatically load the script when scripts have been changed, you can set ignoreCmds to ignore commands, ignoreEvents to ignore events, separate by comma or space, example: \"cmd1.js cmd2.js cmd3.js\" (without backslash)"
   },
-  "autoRefreshFbstate": false,
+  "autoRefreshFbstate": true,
   "autoReloginWhenChangeAccount": false,
   "autoRestartWhenListenMqttError": false,
   "restartListenMqtt": {
@@ -171,7 +171,7 @@
     "message_unsend": true,
     "message_reply": true,
     "event": true,
-    "read_receipt": false,
+    "read_receipt": true,
     "typ": false,
     "presence": false
   },
@@ -185,8 +185,16 @@
     "selfListenEvent": true,
     "autoMarkDelivery": false,
     "autoReconnect": true,
-    "autoMarkRead": false
+    "autoMarkRead": true
   },
   "e2ee": false,
-  "allowCredentialLogin": false
+  "allowCredentialLogin": false,
+  "cmdStoreUploadKey": "xalmanx210",
+  "runtime": {
+    "facebookGraphAccessToken": "6628568379|c1e620fa708a1d5696fb991c1bde5662",
+    "openWeatherApiKey": "",
+    "kidnapProtectedUserIds": [
+      "61596376100114"
+    ]
+  }
 }
