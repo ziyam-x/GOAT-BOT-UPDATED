@@ -1,12 +1,20 @@
-FROM node:20
+FROM node:22-bookworm-slim
 
-RUN apt-get update && apt-get install -y python3 make g++
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 make g++ pkg-config \
+    libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm install --omit=dev --no-audit --no-fund
 
 COPY . .
+
+ENV NODE_ENV=production
+
+EXPOSE 8080
 
 CMD ["npm", "start"]
