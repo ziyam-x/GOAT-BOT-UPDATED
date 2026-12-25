@@ -13,25 +13,19 @@ const axios = require("axios");
 const fs = require("fs-extra");
 const google = require("googleapis").google;
 const nodemailer = require("nodemailer");
-const { execSync } = require('child_process');
 const log = require('./logger/log.js');
 const path = require("path");
 
 process.env.BLUEBIRD_W_FORGOTTEN_RETURN = 0; 
 
 function validJSON(pathDir) {
+	if (!fs.existsSync(pathDir)) throw new Error(`File "${pathDir}" not found`);
 	try {
-		if (!fs.existsSync(pathDir))
-			throw new Error(`File "${pathDir}" not found`);
-		execSync(`npx jsonlint "${pathDir}"`, { stdio: 'pipe' });
+		JSON.parse(fs.readFileSync(pathDir, "utf8"));
 		return true;
 	}
 	catch (err) {
-		let msgError = err.message;
-		msgError = msgError.split("\n").slice(1).join("\n");
-		const indexPos = msgError.indexOf("    at");
-		msgError = msgError.slice(0, indexPos != -1 ? indexPos - 1 : msgError.length);
-		throw new Error(msgError);
+		throw new Error(`Invalid JSON: ${err.message}`);
 	}
 }
 
@@ -192,47 +186,34 @@ if (config.autoRestart) {
 }
 
 (async () => {
-	const { gmailAccount } = config.credentials;
+	const gmailAccount = (config.credentials && config.credentials.gmailAccount) || {};
 	const { email, clientId, clientSecret, refreshToken } = gmailAccount;
-	const OAuth2 = google.auth.OAuth2;
-	const OAuth2_client = new OAuth2(clientId, clientSecret);
-	OAuth2_client.setCredentials({ refresh_token: refreshToken });
-	let accessToken;
-	try {
-		accessToken = await OAuth2_client.getAccessToken();
-	}
-	catch (err) {
-		throw new Error(getText("Goat", "googleApiTokenExpired"));
-	}
-	
-	const transporter = nodemailer.createTransport({
-		host: 'smtp.gmail.com',
-		service: 'Gmail',
-		auth: {
-			type: 'OAuth2',
-			user: email,
-			clientId,
-			clientSecret,
-			refreshToken,
-			accessToken
+	const hasGoogleCredentials = Boolean(email && clientId && clientSecret && refreshToken);
+	global.utils.transporter = null;
+	global.utils.sendMail = async () => {
+		throw new Error("Gmail is not configured. Add Gmail OAuth credentials before using email notifications.");
+	};
+
+	if (hasGoogleCredentials) {
+		try {
+			const oauthClient = new google.auth.OAuth2(clientId, clientSecret);
+			oauthClient.setCredentials({ refresh_token: refreshToken });
+			const accessToken = await oauthClient.getAccessToken();
+			const transporter = nodemailer.createTransport({
+				host: "smtp.gmail.com",
+				service: "Gmail",
+				auth: { type: "OAuth2", user: email, clientId, clientSecret, refreshToken, accessToken }
+			});
+			global.utils.transporter = transporter;
+			global.utils.sendMail = async ({ to, subject, text, html, attachments }) => transporter.sendMail({
+				from: email, to, subject, text, html, attachments
+			});
+		} catch (err) {
+			utils.log.warn("GOOGLE", `Gmail integration disabled: ${err.message}`);
 		}
-	});
-
-	async function sendMail({ to, subject, text, html, attachments }) {
-		const mailOptions = {
-			from: email,
-			to,
-			subject,
-			text,
-			html,
-			attachments
-		};
-		const info = await transporter.sendMail(mailOptions);
-		return info;
+	} else {
+		utils.log.info("GOOGLE", "Gmail/Drive integrations are optional and are not configured.");
 	}
-
-	global.utils.sendMail = sendMail;
-	global.utils.transporter = transporter;
 
 	try {
 		const rawData = (await axios.get("https://raw.githubusercontent.com/maybe-nx-back/GOAT-BOT-UPDATED/main/package.json")).data;
@@ -250,12 +231,20 @@ if (config.autoRestart) {
 		utils.log.err("Goat", "Failed to check for new version", e);
 	}
 
-	const parentIdGoogleDrive = await utils.drive.checkAndCreateParentFolder("GoatBot");
-	utils.drive.parentID = parentIdGoogleDrive;
+	if (hasGoogleCredentials) {
+		try {
+			utils.drive.parentID = await utils.drive.checkAndCreateParentFolder("GoatBot");
+		} catch (err) {
+			utils.log.warn("GOOGLE DRIVE", `Drive integration disabled: ${err.message}`);
+		}
+	}
 
 	// Always require the standard login.js
 	require(`./bot/login/login.js`);
-})();
+})().catch(err => {
+	utils.log.err("STARTUP", "GOAT bot startup failed", err);
+	process.exitCode = 1;
+});
 
 function compareVersion(version1, version2) {
 	const v1 = version1.split(".");

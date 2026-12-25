@@ -3,7 +3,7 @@ const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
 
-const ACCESS_TOKEN = "350685531728|62f8ce9f74b12f84c123cc23437a4a32";
+const ACCESS_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
 
 module.exports = {
     config: {
@@ -85,7 +85,7 @@ module.exports = {
 
         const getAvatar = async (uid) => {
             try {
-                const url = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=${ACCESS_TOKEN}`;
+                const url = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=${encodeURIComponent(ACCESS_TOKEN)}`;
                 const res = await axios.get(url, { responseType: "arraybuffer", timeout: 8000 });
                 return await loadImage(res.data);
             } catch {

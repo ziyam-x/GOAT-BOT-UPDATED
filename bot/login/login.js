@@ -10,9 +10,9 @@ const readline = defaultRequire("readline");
 const fs = defaultRequire("fs-extra");
 const QRCodeReader = defaultRequire("qrcode-reader");
 const Canvas = defaultRequire("canvas");
-const fcaPackageName = "fb-chat-api";
-const fcaPackagePath = path.join(process.cwd(), fcaPackageName);
-const fca = defaultRequire(fcaPackagePath);
+// FCA is maintained and published as a separate npm package.
+const fcaPackageName = "fca-nx";
+const fca = defaultRequire(fcaPackageName);
 
 function printBootBanner() {
   const cfg = (global.GoatBot && global.GoatBot.config) || {};
@@ -21,7 +21,7 @@ function printBootBanner() {
   const nickname = cfg.nickNameBot || "-";
   let fcaVersion = "unknown";
   try {
-    fcaVersion = defaultRequire(path.join(fcaPackagePath, "package.json")).version;
+    fcaVersion = defaultRequire(fcaPackageName + "/package.json").version;
   } catch (_) {}
   const now = new Date();
   const bootTime = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Dhaka", hour12: false });
@@ -1630,6 +1630,19 @@ function isLoginExpired(
   );
 }
 
+function isAccountEnforcement(error) {
+  if (!error) return false;
+  const code = [error.code, error.error, error.reason, error.type, error.name]
+    .filter(Boolean)
+    .map(String)
+    .join(" ")
+    .toUpperCase()
+    .replace(/[\s-]+/g, "_");
+  if (/CHECKPOINT|VERIFICATION_REQUIRED|LOGIN_BLOCKED|AUTH_RESTRICTION|ACCOUNT_(?:INACTIVE|RESTRICTED|SUSPENDED|DISABLED|LOCKED)/.test(code)) return true;
+  const text = getErrorText(error).replace(/[_-]+/g, " ").toLowerCase();
+  return /\bcheckpoint\b|\b(?:verification|identity confirmation) required\b|\bmanual account review\b|\blogin blocked\b|\bscraping warning\b|\baccount(?: is| was| has been)?(?: temporarily)? (?:restricted|suspended|disabled|locked|inactive)\b|\b(?:suspicious|unusual) activity\b|\bconfirm your identity\b|\baccount review\b/.test(text);
+}
+
 function isConnectionClosed(
   error
 ) {
@@ -2102,6 +2115,12 @@ async function startBot(
             `Detected error: ${errorText || "unknown"}`
           );
 
+          if (isAccountEnforcement(error)) {
+            global.statusAccountBot = "manual review required";
+            log.err("ACCOUNT", "Account verification/restriction detected. Automatic login and account switching stopped; review the notice directly with Facebook.");
+            return;
+          }
+
           const expired =
             isLoginExpired(
               error
@@ -2459,6 +2478,18 @@ async function startBot(
               "LISTEN_MQTT",
               `Error: ${errorText || String(error)}`
             );
+
+            if (isAccountEnforcement(error)) {
+              global.statusAccountBot = "manual review required";
+              log.err("ACCOUNT", "Account verification/restriction detected. Automatic account switching stopped; review the notice directly with Facebook.");
+              try {
+                if (api && typeof api.stopListeningAsync === "function") await api.stopListeningAsync();
+                else if (api && typeof api.stopListening === "function") await new Promise(resolve => api.stopListening(resolve));
+              } catch (stopError) {
+                log.warn("LISTEN_MQTT", `Listener shutdown after enforcement signal failed: ${stopError.message}`);
+              }
+              return;
+            }
 
             if (
               isLoginExpired(
@@ -2828,6 +2859,12 @@ async function startBot(
             "LISTEN_MQTT",
             `Failed to start MQTT listener: ${err.message}`
           );
+
+          if (isAccountEnforcement(err)) {
+            global.statusAccountBot = "manual review required";
+            log.err("ACCOUNT", "Account verification/restriction detected. Automatic login and account switching stopped; review the notice directly with Facebook.");
+            return;
+          }
 
           if (
             isLoginExpired(

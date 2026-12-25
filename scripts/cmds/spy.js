@@ -95,8 +95,8 @@ module.exports = {
 │
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯`;
 
-      const ACCESS_TOKEN = "350685531728|62f8ce9f74b12f84c123cc23437a4a32";
-      const avatarUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${ACCESS_TOKEN}`;
+      const ACCESS_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
+      const avatarUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(ACCESS_TOKEN)}`;
 
       let attachment;
       try {

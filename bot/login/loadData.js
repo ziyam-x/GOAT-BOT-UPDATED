@@ -30,7 +30,7 @@ module.exports = async function (api, createLine) {
     let controller;
     try {
         controller = await require(path.join(__dirname, '..', '..', 'database/controller/index.js'))(api);
-        stopSpinner(spin1, chalk.green('✔'), chalk.green('Database connected'), `(${controller.databaseType || 'mongodb'})`);
+        stopSpinner(spin1, chalk.green('✔'), chalk.green('Database connected'), `(${controller.databaseType || 'mongodb'}, ${((Date.now() - startTime) / 1000).toFixed(2)}s)`);
     } catch (err) {
         stopSpinner(spin1, chalk.red('✘'), chalk.red('Database connection failed'));
         console.log(chalk.red(`    ${err.message}`));
@@ -49,7 +49,7 @@ module.exports = async function (api, createLine) {
     await new Promise(r => setTimeout(r, 100));
     const validThreads = global.db.allThreadData.filter(t => t.threadID?.toString().length > 15);
     const totalUsers = global.db.allUserData.length;
-    stopSpinner(spin2, chalk.green('✔'), chalk.green('Data loaded'));
+    stopSpinner(spin2, chalk.green('✔'), chalk.green('Data loaded'), `(${((Date.now() - startTime) / 1000).toFixed(2)}s total)`);
 
     // Summary box
     const threadLine = `  ${chalk.hex('#888888')('├')} ${chalk.white('Threads:')} ${chalk.yellow(validThreads.length.toLocaleString())}`;

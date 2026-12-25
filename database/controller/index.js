@@ -86,47 +86,35 @@ module.exports = async function (api) {
                         break;
         }
 
-        let usersData;
-        try {
-                const usersDataModule = require("./usersData.js");
-                usersData = typeof usersDataModule === 'function'
-                        ? await usersDataModule(databaseType, userModel, api, fakeGraphql)
-                        : createEmergencyUsersData(api);
-        } catch (error) {
-                log.err("DATABASE", "Failed to load usersData:", error);
-                usersData = createEmergencyUsersData(api);
-        }
-
-        let threadsData, dashBoardData, globalData;
-
-        try {
-                const threadsDataModule = require("./threadsData.js");
-                threadsData = typeof threadsDataModule === 'function'
-                        ? await threadsDataModule(databaseType, threadModel, api, fakeGraphql)
-                        : createEmergencyThreadsData(api);
-        } catch (error) {
-                log.err("DATABASE", "Failed to load threadsData:", error);
-                threadsData = createEmergencyThreadsData(api);
-        }
-
-        try {
-                const dashBoardDataModule = require("./dashBoardData.js");
-                dashBoardData = typeof dashBoardDataModule === 'function'
-                        ? await dashBoardDataModule(databaseType, dashBoardModel, fakeGraphql)
-                        : createEmergencyDashBoardData();
-        } catch (error) {
-                log.err("DATABASE", "Failed to load dashBoardData:", error);
-                dashBoardData = createEmergencyDashBoardData();
-        }
-
-        try {
-                const globalDataModule = require("./globalData.js");
-                globalData = typeof globalDataModule === 'function'
-                        ? await globalDataModule(databaseType, globalModel, fakeGraphql)
-                        : createEmergencyGlobalData();
-        } catch (error) {
-                log.err("DATABASE", "Failed to load globalData:", error);
-                globalData = createEmergencyGlobalData();
+        // Load all four datasets in PARALLEL instead of one-after-another.
+        // Each is a single full-collection read; running them concurrently cuts
+        // startup roughly to the slowest single read (was: sum of all four).
+        // A slow/failing one still falls back to its emergency stub.
+        let usersData, threadsData, dashBoardData, globalData;
+        {
+                const __t0 = Date.now();
+                const __run = async (name, path, model, fallback) => {
+                        const __s = Date.now();
+                        try {
+                                const mod = require(path);
+                                if (typeof mod === 'function') {
+                                        const data = await mod(databaseType, model, api, fakeGraphql);
+                                        log.info("DATABASE", `${name} loaded in ${((Date.now() - __s) / 1000).toFixed(2)}s`);
+                                        return data;
+                                }
+                                return fallback();
+                        } catch (error) {
+                                log.err("DATABASE", `Failed to load ${name}:`, error);
+                                return fallback();
+                        }
+                };
+                [usersData, threadsData, dashBoardData, globalData] = await Promise.all([
+                        __run("usersData", "./usersData.js", userModel, () => createEmergencyUsersData(api)),
+                        __run("threadsData", "./threadsData.js", threadModel, () => createEmergencyThreadsData(api)),
+                        __run("dashBoardData", "./dashBoardData.js", dashBoardModel, () => createEmergencyDashBoardData()),
+                        __run("globalData", "./globalData.js", globalModel, () => createEmergencyGlobalData())
+                ]);
+                log.info("DATABASE", `all data loaded in ${((Date.now() - __t0) / 1000).toFixed(2)}s`);
         }
 
         if (usersData) {

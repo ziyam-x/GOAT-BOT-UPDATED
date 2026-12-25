@@ -2,9 +2,9 @@ const fs = require("fs-extra");
 const Canvas = require("canvas");
 const path = require("path");
 
-const xalman_TOKEN = "350685531728|62f8ce9f74b12f84c123cc23437a4a32";
+const xalman_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
 
-const access = ["61570641868681", "61574478201014"];
+const protectedUserIds = new Set((process.env.KIDNAP_PROTECTED_USER_IDS || "").split(",").map(id => id.trim()).filter(Boolean));
 
 const backgrounds = [
   "https://i.imgur.com/28OfsDZ.jpeg"
@@ -46,7 +46,7 @@ module.exports = {
       return message.reply("❌");
     }
 
-    if (access.includes(targetID)) {
+    if (protectedUserIds.has(String(targetID))) {
       return message.reply("🚫");
     }
 
@@ -54,8 +54,8 @@ module.exports = {
       const name1 = await usersData.getName(senderID).catch(() => "You");
       const name2 = await usersData.getName(targetID).catch(() => "Friend");
 
-      const avatar1 = `https://graph.facebook.com/${senderID}/picture?width=512&height=512&access_token=${xalman_TOKEN}`;
-      const avatar2 = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${xalman_TOKEN}`;
+      const avatar1 = `https://graph.facebook.com/${senderID}/picture?width=512&height=512&access_token=${encodeURIComponent(xalman_TOKEN)}`;
+      const avatar2 = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(xalman_TOKEN)}`;
 
       const bg = backgrounds[Math.floor(Math.random() * backgrounds.length)];
 

@@ -19,9 +19,9 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/NODE.JS-22.x-339933?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=0D001A" alt="Node 22.x"/>
+<img src="https://img.shields.io/badge/NODE.JS-22.12%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=0D001A" alt="Node 22.12+"/>
 <img src="https://img.shields.io/badge/BOT-v2.0-7000FF?style=flat-square&labelColor=0D001A" alt="Version 2.0"/>
-<img src="https://img.shields.io/badge/FCA--NX-v7.7.0-00D9FF?style=flat-square&logo=npm&logoColor=white&labelColor=0D001A" alt="fca-nx 7.7.0"/>
+<img src="https://img.shields.io/badge/FCA--NX-v8.0.0-00D9FF?style=flat-square&logo=npm&logoColor=white&labelColor=0D001A" alt="fca-nx 8.0.0"/>
 <a href="https://github.com/maybe-nx-back/GOAT-BOT-UPDATED/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-FFD700?style=flat-square&logo=opensourceinitiative&logoColor=white&labelColor=0D001A" alt="MIT License"/></a>
 
 <br/><br/>
@@ -76,12 +76,12 @@ GOAT-BOT-UPDATED is a modular Facebook Messenger bot built for performance, flex
 
 <br/><br/>
 
-**Powered by [fca-nx](https://www.npmjs.com/package/fca-nx) `v7.8.0`**
+**Powered by [fca-nx](https://www.npmjs.com/package/fca-nx) `v8.0.0`**
 
 The Facebook Chat API layer that drives every message, reaction and event the bot handles.
 
 <img src="https://img.shields.io/badge/ENGINE-fca--nx-7000FF?style=for-the-badge&logo=npm&logoColor=white&labelColor=0D001A" alt="Engine fca-nx"/>
-<img src="https://img.shields.io/badge/VERSION-%5E7.7.0-00D9FF?style=for-the-badge&logo=semanticrelease&logoColor=white&labelColor=0D001A" alt="fca-nx version 7.8.0"/>
+<img src="https://img.shields.io/badge/VERSION-8.0.0-00D9FF?style=for-the-badge&logo=semanticrelease&logoColor=white&labelColor=0D001A" alt="fca-nx version 7.8.0"/>
 <img src="https://img.shields.io/badge/TEXT EFFECS SUPPORTED-7000FF?style=for-the-badge&logo=npm&logoColor=white&labelColor=0D001A" alt="E2EE"/>
 <img src="https://img.shields.io/badge/LISTENER-MQTT%20REAL--TIME-9D4EDD?style=for-the-badge&logo=mqtt&logoColor=white&labelColor=0D001A" alt="MQTT"/>
 
@@ -207,7 +207,7 @@ The Facebook Chat API layer that drives every message, reaction and event the bo
 | 🐐 **Project** | GOAT-BOT-UPDATED |
 | ⚙️ **Engine** | [fca-nx](https://www.npmjs.com/package/fca-nx) `^7.7.0` |
 | 👨‍💻 **Developer** | NX / XALMAN |
-| 🟢 **Node.js** | 22.x |
+| 🟢 **Node.js** | >=22.12.0 |
 | 🏷️ **Version** | 2.0 |
 | 🛒 **Command Store** | [nx-command-store.vercel.app](https://nx-command-store.vercel.app/) |
 | 📜 **License** | MIT |
@@ -276,10 +276,10 @@ Commands can also export `onReply`, `onChat`, `onReaction` and `onEvent` handler
 
 | | Requirement | Version |
 |:---:|:---|:---:|
-| 🟢 | Node.js | 22.x |
+| 🟢 | Node.js | >=22.12.0 |
 | 📦 | npm | 7+ |
 | 🔧 | Git | Latest |
-| ⚙️ | fca-nx | 7.7.0 |
+| ⚙️ | fca-nx | 8.0.0 |
 | 💬 | Facebook account | Required |
 
 ---
@@ -289,25 +289,27 @@ Commands can also export `onReply`, `onChat`, `onReaction` and `onEvent` handler
 ## 📥 Installation
 
 ```bash
-git clone https://github.com/maybe-nx-back/GOAT-BOT-UPDATED.git
-cd GOAT-BOT-UPDATED
+# Publish fca-nx@8.0.0 from the separate FCA package first, then:
 npm install
+cp config.example.json config.json
+cp .env.example .env
 ```
 
-**1️⃣ Add your account.** Put your Facebook session in `account.txt`.
+The bot archive is intentionally separate from FCA and depends on the published `fca-nx@8.0.0` npm package. If it has not yet been published, `npm install` will not be able to resolve the dependency.
 
-**2️⃣ Edit `config.json`.** At minimum set your `prefix`, the UIDs in `adminBot` / `devUsers`, and your `timeZone`.
+**1. Configure your own account/session locally.** No Facebook session is included. Keep any `account*.txt` session file private and never send or commit it.
 
-**3️⃣ Start the bot.**
+**2. Edit `config.json`.** Set your own `adminBot`, `prefix`, timezone and database settings. To enable automatic incoming message/group mark-read, set `optionsFca.autoMarkRead` to `true`.
+
+**3. Configure optional environment variables** in `.env` or on the host: `DASHBOARD_PANEL_PASSWORD` (8+ characters to unlock dashboard editing), `FACEBOOK_GRAPH_ACCESS_TOKEN` for commands that use Graph API, and `OPENWEATHER_API_KEY` for the weather command. Fill in only the values you use; no credential values are provided in the archive.
+
+**4. Start the bot.**
 
 ```bash
-node index.js
+npm start
 ```
 
-**4️⃣ Add more commands.** Get them from the [CMD Store](https://nx-command-store.vercel.app/) and place them in `scripts/cmds/`.
-
-> [!WARNING]
-> `account.txt` and `config.json` hold your login session and secrets. Never commit them to a public repository.
+> `fca-nx` is separately licensed under AGPL-3.0-or-later; see the FCA package's `LICENSE`. GOAT's own MIT notice does not replace the dependency's license terms. Check the notices before redistributing.
 
 <details>
 <summary><b>🐳 Run with Docker</b></summary>
@@ -316,7 +318,7 @@ node index.js
 
 ```bash
 docker build -t goat-bot-updated .
-docker run -d --name goat-bot goat-bot-updated
+docker run -d --name goat-bot --env-file .env goat-bot-updated
 ```
 
 </details>
@@ -338,7 +340,9 @@ docker run -d --name goat-bot goat-bot-updated
 | `autoRestart` | Scheduled restart |
 | `whiteListMode` | Restrict the bot to approved users or threads |
 | `notiWhenListenMqttError` | Alerts through Gmail, Telegram or Discord |
-| `optionsFca` | Options passed to the fca-nx engine |
+| `optionsFca` | Options passed to the fca-nx engine, including `autoMarkRead` |
+
+Incoming automatic mark-read is opt-in. Set `optionsFca.autoMarkRead` to `true` in `config.json`; it marks incoming message and group events read with per-thread debouncing. Checkpoint, suspension, and manual-verification notices stop automatic account switching and require review directly with Facebook; this bot does not bypass enforcement.
 
 ---
 
@@ -424,8 +428,3 @@ Based on [Goat-Bot-V2](https://github.com/ntkhang03/Goat-Bot-V2) by **NTKhang**.
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,50:7000FF,100:0D001A&height=140&section=footer" width="100%" alt="footer"/>
 
 </div>
-
-
-## Local FCA
-
-The repository includes the FCA source in `fb-chat-api/`. The bot loads this local copy instead of installing `fca-nx` from npm.

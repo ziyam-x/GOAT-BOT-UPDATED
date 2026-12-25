@@ -167,10 +167,10 @@ module.exports = {
       ctx.fillText("✧ A Match Made in Heaven ✧", canvas.width / 2, 170);
       ctx.shadowBlur = 0;
 
-      const token = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
+      const token = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
 
-      const avt1 = `https://graph.facebook.com/${targetID}/picture?width=1024&height=1024&access_token=${token}`;
-      const avt2 = `https://graph.facebook.com/${partner.id}/picture?width=1024&height=1024&access_token=${token}`;
+      const avt1 = `https://graph.facebook.com/${targetID}/picture?width=1024&height=1024&access_token=${encodeURIComponent(token)}`;
+      const avt2 = `https://graph.facebook.com/${partner.id}/picture?width=1024&height=1024&access_token=${encodeURIComponent(token)}`;
 
       async function loadImage(url) {
         const response = await axios.get(url, {

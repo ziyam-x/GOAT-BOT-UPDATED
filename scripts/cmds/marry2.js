@@ -80,7 +80,7 @@ async function fetchWithRetry(url, retries = 3, delay = 3000) {
 
 async function detectGender(uid) {
   try {
-    const url = `https://graph.facebook.com/${uid}?fields=gender&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+    const url = `https://graph.facebook.com/${uid}?fields=gender&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`;
     const res = await axios.get(url, { timeout: 10000 });
     const g = res.data?.gender;
     if (g === "male") return 2;

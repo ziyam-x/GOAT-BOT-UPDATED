@@ -52,7 +52,7 @@ module.exports = {
             ctx.arc(700, 100, 150, 0, Math.PI * 2);
             ctx.fill();
             try {
-                const avatarURL = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+                const avatarURL = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`;
                 const response = await axios.get(avatarURL, { responseType: 'arraybuffer' });
                 const avatarImg = await loadImage(Buffer.from(response.data));
                 

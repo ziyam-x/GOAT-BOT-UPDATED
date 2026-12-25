@@ -2,7 +2,7 @@ const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
 
-const ACCESS_TOKEN = "350685531728|62f8ce9f74b12f84c123cc23437a4a32";
+const ACCESS_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
 
 function extractUID(link) {
   try {
@@ -24,7 +24,7 @@ async function getUIDFromProfileLink(link) {
 
   try {
     const res = await axios.get(
-      `https://graph.facebook.com/${uidOrUsername}?access_token=${ACCESS_TOKEN}`
+      `https://graph.facebook.com/${uidOrUsername}?access_token=${encodeURIComponent(ACCESS_TOKEN)}`
     );
     return res.data.id;
   } catch (err) {
@@ -56,7 +56,7 @@ async function handlePFP({ api, event, message, args }) {
       userId = senderID;
     }
 
-    const fbURL = `https://graph.facebook.com/${userId}/picture?width=512&height=512&access_token=${ACCESS_TOKEN}`;
+    const fbURL = `https://graph.facebook.com/${userId}/picture?width=512&height=512&access_token=${encodeURIComponent(ACCESS_TOKEN)}`;
 
     const res = await axios.get(fbURL, { responseType: "arraybuffer" });
 

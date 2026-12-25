@@ -214,7 +214,7 @@ module.exports = async (api) => {
         // Stats API - JSON data
         app.get("/stats", async (req, res) => {
                 let fcaVersion;
-                try { fcaVersion = require(path.join(process.cwd(), "fb-chat-api", "package.json")).version; }
+                try { fcaVersion = require(path.join(__dirname, "..", "fb-chat-api", "package.json")).version; }
                 catch (e) { fcaVersion = "unknown"; }
 
                 let botVersion;

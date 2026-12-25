@@ -204,7 +204,7 @@ module.exports = async function (databaseType, userModel, api, fakeGraphql) {
                                                                                                                                 message: `The first argument (userID) must be a number, not ${typeof userID}`
                                                                                                 });
                                                                 }
-                                                                const FB_ACCESS_TOKEN = "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
+                                                                const FB_ACCESS_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
                                                                 try {
                                                                                                 const user = await axios.post(`https://www.facebook.com/api/graphql/`, null, {
                                                                                                                                 params: {
@@ -215,7 +215,7 @@ module.exports = async function (databaseType, userModel, api, fakeGraphql) {
                                                                                                 return user.data.data.profile.profile_picture.uri;
                                                                 }
                                                                 catch (err) {
-                                                                                                return `https://graph.facebook.com/${userID}/picture?height=500&width=500&access_token=${FB_ACCESS_TOKEN}`;
+                                                                                                return `https://graph.facebook.com/${userID}/picture?height=500&width=500&access_token=${encodeURIComponent(FB_ACCESS_TOKEN)}`;
                                                                 }
                                 }
 
