@@ -136,7 +136,7 @@ async function generateChickenImage(targetId) {
   const CACHE = join(__dirname, "cache");
   if (!existsSync(CACHE)) mkdirSync(CACHE, { recursive: true });
 
-  const avatarUrl = `https://graph.facebook.com/${targetId}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`;
+  const avatarUrl = `https://graph.facebook.com/${targetId}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662")}`;
 
   let avatarBuf;
   try {

@@ -31,7 +31,7 @@ module.exports = {
 
         if (!url && att.id) {
           try {
-            const token = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
+            const token = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662";
             const graphRes = await axios.get(`https://graph.facebook.com/${att.id}?access_token=${encodeURIComponent(token)}&fields=url`);
             if (graphRes.data && graphRes.data.url) {
               url = graphRes.data.url;

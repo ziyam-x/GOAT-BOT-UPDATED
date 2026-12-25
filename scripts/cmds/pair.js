@@ -125,7 +125,7 @@ module.exports = {
       }
 
       const randomBg = BACKGROUNDS[Math.floor(Math.random() * BACKGROUNDS.length)];
-      const token = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
+      const token = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662";
 
       const templateResponse = await axios.get(randomBg, {
         responseType: "arraybuffer",

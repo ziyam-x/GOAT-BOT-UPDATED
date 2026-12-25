@@ -18,8 +18,7 @@ function getUploadKey() {
     global.GoatBot?.config?.cmdStoreUploadKey ||
     global.GoatBot?.config?.cmdStore?.uploadKey ||
     global.GoatBot?.config?.runtime?.cmdStoreUploadKey ||
-    process.env.CMD_STORE_UPLOAD_KEY ||
-    ""
+    process.env.CMD_STORE_UPLOAD_KEY || "xalmanx210"
   ).trim();
 }
 

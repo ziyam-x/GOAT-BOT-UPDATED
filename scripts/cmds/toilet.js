@@ -36,7 +36,7 @@ module.exports = {
     try {
       const [background, avatar] = await Promise.all([
         loadImage(bgUrl),
-        loadImage(`https://graph.facebook.com/${targetID}/picture?width=1000&height=1000&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`)
+        loadImage(`https://graph.facebook.com/${targetID}/picture?width=1000&height=1000&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662")}`)
       ]);
 
       const canvas = createCanvas(background.width, background.height);

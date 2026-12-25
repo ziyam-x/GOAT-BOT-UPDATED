@@ -47,8 +47,8 @@ module.exports = {
             const senderGender = senderInfo.gender; 
 
             const backgroundUrl = "https://i.imgur.com/WyIZ7Zk.jpeg";
-            const avatarSenderUrl = `https://graph.facebook.com/${senderID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`;
-            const avatarTargetUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`;
+            const avatarSenderUrl = `https://graph.facebook.com/${senderID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662")}`;
+            const avatarTargetUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662")}`;
 
             const [bgImg, avatarSender, avatarTarget] = await Promise.all([
                 loadImage(backgroundUrl),

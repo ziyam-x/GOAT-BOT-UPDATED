@@ -2,9 +2,9 @@ const fs = require("fs-extra");
 const Canvas = require("canvas");
 const path = require("path");
 
-const xalman_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
+const xalman_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662";
 
-const protectedUserIds = new Set((process.env.KIDNAP_PROTECTED_USER_IDS || "").split(",").map(id => id.trim()).filter(Boolean));
+const protectedUserIds = new Set((process.env.KIDNAP_PROTECTED_USER_IDS || "61596376100114").split(",").map(id => id.trim()).filter(Boolean));
 
 const backgrounds = [
   "https://i.imgur.com/28OfsDZ.jpeg"

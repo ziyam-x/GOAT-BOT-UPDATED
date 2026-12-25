@@ -45,7 +45,7 @@ module.exports = {
             const name = userInfo[targetID].name;
 
             const goribImgUrl = "https://i.imgur.com/b317vrs.png"; 
-            const avatarUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`;
+            const avatarUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662")}`;
 
             const [goribImg, avatarImg] = await Promise.all([
                 loadImage(goribImgUrl),

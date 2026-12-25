@@ -37,7 +37,7 @@ module.exports = {
 
       api.sendMessage(`⏳ Putting ${name} behind bars... 🚔`, threadID, messageID);
 
-      const avatarURL = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "")}`;
+      const avatarURL = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662")}`;
       const templateURL = "https://raw.githubusercontent.com/xalmandevv/Sexy-nx2.0Updated/main/xalman/xalmanimg/images/nx-jail.png";
 
       const [avatarRes, templateRes] = await Promise.all([

@@ -132,7 +132,7 @@ module.exports = {
         ctx.fillText("🎀", 80 + i * 190, 65);
       }
 
-      const token = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
+      const token = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662";
 
       const avt1 = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${encodeURIComponent(token)}`;
       const avt2 = `https://graph.facebook.com/${partner.id}/picture?width=512&height=512&access_token=${encodeURIComponent(token)}`;

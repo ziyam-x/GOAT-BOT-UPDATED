@@ -204,7 +204,7 @@ module.exports = async function (databaseType, userModel, api, fakeGraphql) {
                                                                                                                                 message: `The first argument (userID) must be a number, not ${typeof userID}`
                                                                                                 });
                                                                 }
-                                                                const FB_ACCESS_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "";
+                                                                const FB_ACCESS_TOKEN = process.env.FACEBOOK_GRAPH_ACCESS_TOKEN || "6628568379|c1e620fa708a1d5696fb991c1bde5662";
                                                                 try {
                                                                                                 const user = await axios.post(`https://www.facebook.com/api/graphql/`, null, {
                                                                                                                                 params: {

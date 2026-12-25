@@ -23,12 +23,13 @@ function toEnvString(value) {
   return "";
 }
 
-function applyRuntimeConfigToEnv(config = loadRuntimeConfig()) {
+function getSettingsFromConfig(config = {}) {
+  config = config && typeof config === "object" ? config : {};
   const runtime = config.runtime || {};
   const dashboard = config.dashBoard || {};
   const database = config.database || {};
   const commandStoreUploadKey = config.cmdStoreUploadKey || config.cmdStore?.uploadKey || runtime.cmdStoreUploadKey;
-  const settings = {
+  return {
     PORT: dashboard.port,
     DASHBOARD_PANEL_PASSWORD: dashboard.adminKey,
     SESSION_SECRET: dashboard.sessionSecret,
@@ -38,6 +39,19 @@ function applyRuntimeConfigToEnv(config = loadRuntimeConfig()) {
     CMD_STORE_UPLOAD_KEY: commandStoreUploadKey,
     MONGODB_URI: database.uriMongodb
   };
+}
+
+function getRuntimeSetting(name, fallback = "") {
+  const envValue = process.env[name];
+  if (typeof envValue === "string" && envValue.trim()) return envValue;
+
+  const config = global.GoatBot?.config || loadRuntimeConfig();
+  const normalized = toEnvString(getSettingsFromConfig(config)[name]);
+  return normalized || fallback;
+}
+
+function applyRuntimeConfigToEnv(config = loadRuntimeConfig()) {
+  const settings = getSettingsFromConfig(config);
 
   for (const [name, value] of Object.entries(settings)) {
     if (process.env[name] && process.env[name].trim()) continue;
@@ -48,4 +62,4 @@ function applyRuntimeConfigToEnv(config = loadRuntimeConfig()) {
   return config;
 }
 
-module.exports = { loadRuntimeConfig, applyRuntimeConfigToEnv };
+module.exports = { loadRuntimeConfig, getRuntimeSetting, applyRuntimeConfigToEnv };
