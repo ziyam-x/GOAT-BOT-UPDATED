@@ -24,13 +24,16 @@
     "enable": false
   },
   "adminBot": [
-    "61596376100114"
+    "61596376100114",
+    "61597877077486"
   ],
   "devUsers": [
-    "61596376100114"
+    "61596376100114",
+    "61597877077486"
   ],
   "premiumUsers": [
-    "61596376100114"
+    "61596376100114",
+    "61597877077486"
   ],
   "reactBy": {
     "delete": [
@@ -171,7 +174,7 @@
     "message_unsend": true,
     "message_reply": true,
     "event": true,
-    "read_receipt": true,
+    "read_receipt": false,
     "typ": false,
     "presence": false
   },
@@ -181,11 +184,11 @@
     "updatePresence": false,
     "listenTyping": false,
     "logLevel": "error",
-    "selfListen": false,
+    "selfListen": true,
     "selfListenEvent": true,
     "autoMarkDelivery": false,
     "autoReconnect": true,
-    "autoMarkRead": true
+    "autoMarkRead": false
   },
   "e2ee": false,
   "allowCredentialLogin": false,
