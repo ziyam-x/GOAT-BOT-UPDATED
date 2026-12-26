@@ -25,15 +25,12 @@
   },
   "adminBot": [
     "61596376100114",
-    "61597877077486"
   ],
   "devUsers": [
     "61596376100114",
-    "61597877077486"
   ],
   "premiumUsers": [
-    "61596376100114",
-    "61597877077486"
+    "61596376100114"
   ],
   "reactBy": {
     "delete": [
@@ -184,7 +181,7 @@
     "updatePresence": false,
     "listenTyping": false,
     "logLevel": "error",
-    "selfListen": true,
+    "selfListen": false,
     "selfListenEvent": true,
     "autoMarkDelivery": false,
     "autoReconnect": true,
